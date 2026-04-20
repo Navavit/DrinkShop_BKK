@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.local
+*.key
+
+# Output artifacts
+bangkok_shops.csv
+bangkok_map.html
+bangkok_heatmap.html
+*.csv
+*.html
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+.claude/

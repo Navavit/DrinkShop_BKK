@@ -10,6 +10,10 @@ bangkok_heatmap.html
 *.csv
 *.html
 
+# OSM data files (>500MB, cached locally)
+data/
+*.osm.pbf
+
 # Python
 __pycache__/
 *.py[cod]

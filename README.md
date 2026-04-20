@@ -1,12 +1,14 @@
 # Bangkok Shops & Restaurants Scraper
 
-Jupyter notebook ดึงข้อมูล POI (ร้านค้า ร้านอาหาร ผับ บาร์ คาเฟ่ ฯลฯ) ในพื้นที่กรุงเทพมหานครจาก **OpenStreetMap** + **Google Maps Places API** พร้อม visualize และ export เป็น CSV
+Jupyter notebook ดึงข้อมูล POI (ร้านค้า ร้านอาหาร ผับ บาร์ คาเฟ่ ฯลฯ) ในพื้นที่กรุงเทพมหานครจาก **OpenStreetMap (Geofabrik PBF)** + **Google Maps Places API** พร้อม visualize และ export เป็น CSV
 
 ## Features
 
-- ดึงจาก 2 แหล่ง: OpenStreetMap (Overpass API) และ Google Maps Places API (New)
+- ดึงจาก 2 แหล่ง:
+  - **OSM** — ดาวน์โหลดไฟล์ `.osm.pbf` ของประเทศไทยจาก [Geofabrik](https://download.geofabrik.de/asia/thailand.html) แล้ว parse ด้วย `pyrosm` (offline หลังโหลดครั้งแรก, ไม่มี rate limit)
+  - **Google Maps Places API (New)** — เสริม rating / opening hours / reviews
 - Dedupe ซ้ำซ้อน 3 ชั้น:
-  1. Unique ID ภายใน source
+  1. Unique ID ภายใน source (osm `ext_id`, google `place_id`)
   2. จับคู่ด้วยเบอร์โทร / website
   3. Fuzzy name match + spatial proximity (ระยะ < 80 m)
 - Visualize:
@@ -35,8 +37,8 @@ Jupyter notebook ดึงข้อมูล POI (ร้านค้า ร้�
 
 ```bash
 # 1. Clone
-git clone <your-repo-url>
-cd DrinkShop
+git clone https://github.com/Navavit/DrinkShop_BKK.git
+cd DrinkShop_BKK
 
 # 2. (ทางเลือก) ใส่ Google Maps API key
 cp .env.example .env
@@ -46,7 +48,16 @@ cp .env.example .env
 jupyter notebook bangkok_shops_scraper.ipynb
 ```
 
-Cell แรกจะ `%pip install` dependencies ให้อัตโนมัติ
+Cell แรกจะ `%pip install` dependencies ให้อัตโนมัติ (รวม `pyrosm`, `geopandas`, `shapely`)
+
+## Data source: Geofabrik PBF
+
+- ไฟล์ Thailand OSM extract: https://download.geofabrik.de/asia/thailand.html
+- ขนาดประมาณ **600 MB** — โหลดครั้งเดียว cache ที่ `./data/thailand-latest.osm.pbf`
+- `pyrosm.get_data('Thailand')` จะจัดการโหลด + cache ให้อัตโนมัติ
+- อัปเดตข้อมูลล่าสุดจาก Geofabrik ทุกวัน — ลบไฟล์ cache ถ้าอยากดึงใหม่
+
+> `data/` และ `*.osm.pbf` ถูก gitignore ไว้แล้ว ไม่มีการ commit ไฟล์ใหญ่ขึ้น repo
 
 ## Google Maps API key
 
